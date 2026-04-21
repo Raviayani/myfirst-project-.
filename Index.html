@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0d0d0d;color:white;}
+
+nav{padding:20px;}
+.logo{color:#00ffd5;font-size:22px;font-weight:bold;}
+
+.hero{text-align:center;padding:80px 20px;}
+.badge{border:1px solid #00ffd5;padding:8px 15px;border-radius:20px;color:#00ffd5;}
+.hero span{color:#00ffd5;}
+.desc{color:#aaa;margin:20px 0;}
+
+.btn{padding:15px;border:none;border-radius:10px;margin:10px;cursor:pointer;}
+.primary{background:linear-gradient(90deg,#00ffd5,#00c3ff);color:black;}
+.secondary{background:#1a1a1a;color:white;}
+
+.stats{display:flex;justify-content:center;gap:20px;padding:20px;}
+.box{background:#1a1a1a;padding:20px;border-radius:15px;width:120px;text-align:center;}
+
+.tabs{text-align:center;margin:30px;}
+.tabs button{margin:10px;padding:10px 20px;border-radius:20px;border:1px solid #333;background:#111;color:white;}
+.tabs .active{background:linear-gradient(90deg,#00ffd5,#00c3ff);color:black;}
+
+.content{max-width:600px;margin:auto;background:#1a1a1a;padding:20px;border-radius:15px;}
+.content li{margin:10px 0;}
+
+.contact{text-align:center;padding:40px;}
+input,textarea{width:100%;margin:10px 0;padding:10px;border:none;border-radius:8px;}
+
+.social{display:flex;justify-content:center;gap:15px;margin-top:20px;}
+.social div{width:50px;height:50px;background:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+
+<body>
+
+<nav><div class="logo">NKY</div></nav>
+
+<section class="hero">
+<div class="badge">Cybersecurity Professional</div>
+<h1>Hello, I am <br><span>Ravi Ayani</span></h1>
+<p class="desc">Dedicated to protecting digital assets and infrastructure.</p>
+
+<button class="btn primary" onclick="scrollToContact()">Get In Touch</button>
+<button class="btn secondary">View Projects</button>
+</section>
+
+<section class="stats">
+<div class="box"><h2>20+</h2><p>Clients</p></div>
+<div class="box"><h2>4</h2><p>Certifications</p></div>
+</section>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('skills', this)">Skills</button>
+<button class="tab" onclick="showTab('education', this)">Education</button>
+</div>
+
+<div id="skills" class="content">
+<h2>Skills</h2>
+<ul>
+<li>• HTML</li>
+<li>• CSS</li>
+<li>• JavaScript</li>
+<li>• Python</li>
+<li>• C++</li>
+<li>• Problem Solving</li>
+<li>• Sales Operations</li>
+</ul>
+</div>
+
+<div id="education" class="content" style="display:none;">
+<h2>Education</h2>
+<ul>
+<li>• BCA (Bachelor of Computer Applications)</li>
+<li>• Cybersecurity Certifications</li>
+</ul>
+</div>
+
+<section id="contact" class="contact">
+<h2>Contact Me</h2>
+
+<form onsubmit="sendMail(event)">
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message"></textarea>
+<button class="btn primary">Send</button>
+</form>
+
+<div class="social">
+<div>G</div>
+<div>in</div>
+<div>X</div>
+</div>
+</section>
+
+<script>
+function showTab(tab, el){
+document.getElementById("skills").style.display="none";
+document.getElementById("education").style.display="none";
+document.getElementById(tab).style.display="block";
+
+document.querySelectorAll(".tab").forEach(btn=>{
+btn.classList.remove("active");
+});
+
+el.classList.add("active");
+}
+
+function scrollToContact(){
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function sendMail(e){
+e.preventDefault();
+alert("Message sent (demo)");
+}
+</script>
+
+</body>
+</html>
+
